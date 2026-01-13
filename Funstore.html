@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FUNSTORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg: #0f0f13;
+            --card: #15151a;
+            --muted: #9a9aa0;
+            --accent: #f2b400;
+            /* yellow */
+            --accent-2: #ffb84d;
+            --glass: rgba(255, 255, 255, 0.03);
+            --radius: 14px;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+            background: var(--bg);
+            color: #fff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .app {
+            display: flex;
+            gap: 28px;
+            padding: 28px;
+            max-width: 1200px;
+            margin: 12px auto;
+        }
+        /* Sidebar */
+        
+        .sidebar {
+            width: 220px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: var(--radius);
+            padding: 18px;
+            height: calc(100vh - 56px);
+            position: sticky;
+            top: 28px;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        
+        .brand .logo img {
+            width: 150px;
+            height: 135px;
+            border-radius: 9px;
+            background: ransparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111;
+            font-weight: 800;
+        }
+        
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        
+        .nav button {
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            padding: 10px 12px;
+            text-align: left;
+            border-radius: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .nav button.active,
+        .nav button:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .nav button svg {
+            opacity: .8;
+            width: 18px;
+            height: 18px;
+        }
+        /* Main */
+        
+        .main {
+            flex: 1;
+        }
+        
+        .topbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        
+        .search {
+            flex: 1;
+            background: var(--card);
+            padding: 10px 14px;
+            border-radius: 12px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .search input {
+            background: transparent;
+            border: 0;
+            outline: 0;
+            color: #fff;
+            width: 100%;
+            font-size: 15px;
+        }
+        
+        .top-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .btn {
+            background: var(--accent);
+            color: #111;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 0;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        
+        .btn.secondary {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        /* Hero */
+        
+        .hero {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.00));
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+        
+        .hero .poster {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero .poster .play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 68px;
+            background: orange;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero .meta {
+            flex: 1.2;
+            color: var(--muted);
+            padding: 8px 6px;
+        }
+        
+        .hero h2 {
+            margin: 4px 0 6px 0;
+            font-size: 24px;
+            color: #fff;
+        }
+        
+        .hero p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        /* Provider row */
+        
+        .providers {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .provider {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: grab;
+        }
+        
+        .provider img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title small {
+            color: var(--muted);
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        /* Trending */
+        
+        .trending {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 18px;
+        }
+        
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 10px;
+            overflow: hidden;
+            transition: transform .18s ease, box-shadow .18s;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        
+        .poster-img {
+            width: 100%;
+            height: 210px;
+            border-radius: 8px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .card h4 {
+            margin: 8px 0 3px 0;
+            font-size: 14px;
+            color: #fff;
+        }
+        
+        .card small {
+            color: var(--muted);
+            font-size: 12px;
+            display: block;
+            margin-bottom: 6px;
+        }
+        
+        .card .card-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 6px 8px;
+            border: 0;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        /* Modal player */
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            padding: 20px;
+        }
+        
+        .modal.open {
+            display: flex;
+        }
+        
+        .player {
+            width: min(1100px, 98%);
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .player video {
+            width: 100%;
+            height: auto;
+            background: #000;
+            max-height: 72vh;
+        }
+        
+        .player .meta {
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+        }
+        
+        .close {
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 8px;
+        }
+        /* small screens */
+        
+        @media (max-width:900px) {
+            .app {
+                padding: 16px;
+            }
+            .sidebar {
+                display: none;
+            }
+            .hero {
+                flex-direction: column;
+            }
+            .hero .poster {
+                height: 180px;
+            }
+            .providers {
+                overflow: auto;
+                padding-bottom: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+
+    </div>
+    <div class="app">
+        <aside class="sidebar" aria-label="Sidebar">
+            <div class="brand">
+                <section>
+                    <div class="logo"><img src="DB TRANSPARENT.LOGO.png" alt=""></div>
+                </section>
+                <div>
+
+                </div>
+            </div>
+
+            <nav class="nav" aria-label="Main navigation">
+                <button class="active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm4 0h14v-2H7v2zM3 7h2V5H3v2zm4 0h14V5H7v2zM3 19h2v-2H3v2zm4 0h14v-2H7v2z"/></svg> Home</button>
+                <a href="Funstore.html" style="text-decoration: none;"><button><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2l6 4 6-4v18H6z"/></svg>  Movies</button></a>
+                <a href="index.html" style="text-decoration: none;"><button><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v12H4z"/></svg>  Web Series</button></a>
+                <a href="index.html" style="text-decoration: none;"><button><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v6c0 5 5 9 10 9s10-4 10-9V7L12 2z"/></svg>  Animations</button></a>
+                <a href="index.html" style="text-decoration: none;"><button><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>  Football</button></a>
+                <a href="index.html" style="text-decoration: none;"><button><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h14v2H5zM5 8h14v2H5zM5 16h14v2H5z"/></svg>  Shazam</button></a>
+                <a href="index.html" style="text-decoration: none;"><button><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 6 3 6 6v12c0 3 2 4 6 4s6-1 6-4V6c0-3-2-4-6-4z"/></svg>  WWE</button></a>
+                <a href="index.html" style="text-decoration: none;"><button><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v12H4z"/></svg>  Live TV</button></a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <div class="search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2"/></svg>
+                    <input id="searchInput" placeholder="Search Movies/TV shows..." />
+                </div>
+                <div class="top-actions">
+                    <button class="btn secondary" id="watchHistoryBtn">Watch History</button>
+                    <button class="btn" id="downloadBtn">Download App</button>
+                </div>
+            </div>
+
+            <!-- Hero -->
+            <section class="hero" aria-label="Hero">
+                <div class="poster" id="heroPoster" style="background-image:url('DDDD.jpg');">
+                    <div class="play" id="heroPlay" title="Play">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="#111"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                </div>
+                <div class="meta">
+                    <h2 id="heroTitle">Avengers: Endgame — Demo</h2>
+                    <p id="heroDesc">When Thanos wipes out half of all life, the remaining Avengers must assemble once more to reverse his actions. (Demo text and sample video only.)</p>
+                    <div style="margin-top:12px;">
+                        <small style="color:var(--muted)">Starring: Demo Actors • 2019 • Action, Sci-Fi</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Providers -->
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div class="section-title">Popular <span style="color:var(--accent)">Playlist</span></div>
+                <div style="color:var(--muted);font-size:13px;">Trending Now</div>
+            </div>
+
+            <div class="providers" id="providersRow" aria-hidden="false" style="margin-bottom:20px;">
+                <!-- provider logos injected by JS -->
+            </div>
+
+            <!-- Trending -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px 0;">
+                <div class="section-title"><span style="color: orange ">Trending</span> Now</div>
+                <div style="color:var(--muted)">Showing <span id="countLabel">0</span> results</div>
+            </div>
+
+            <section class="trending" id="trendingGrid" aria-live="polite">
+                <!-- cards injected by JS -->
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal player -->
+    <div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="player" role="document">
+            <video id="playerVideo" controls playsinline>
+        <!-- sources injected -->
+        Your browser does not support the video tag.
+      </video>
+            <div class="meta">
+                <div>
+                    <div id="playerTitle" style="font-weight:700;color:#fff"></div>
+                    <div id="playerInfo" style="font-size:13px;color:var(--muted)"></div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button class="icon-btn" id="addWatchlistBtn">⭐ Add</button>
+                    <button class="close" id="closePlayer">✕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /*
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Demo movie-store front-end.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          All data embedded locally for demo purposes.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Uses public sample video (Big Buck Bunny) for playback.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        */
+        const movies = [{
+            id: 'm1',
+            title: 'Hero Mode',
+            genres: ['Comedy', 'Drama'],
+            poster: 'sdd.png',
+            year: 2021,
+            video: 'Hero Mode.mp4'
+        }, {
+            id: 'm2',
+            title: 'K.O',
+            genres: ['Action', 'Thriller'],
+            poster: 'sdd.png',
+            year: 2020,
+            video: 'K.O.-360P.mp4'
+        }, {
+            id: 'm3',
+            title: 'Hi Nanna',
+            genres: ['Action'],
+            poster: 'sdd.png',
+            year: 2019,
+            video: 'Hi Nanna [Hindi]-360P.mp4'
+        }, {
+            id: 'm4',
+            title: 'F1_ The Movie',
+            genres: ['Action', 'Drama'],
+            poster: 'sdd.png',
+            year: 2022,
+            video: 'F1_ The Movie-360P.mp4'
+        }, {
+            id: 'm5',
+            title: 'The Perfect Find',
+            genres: ['Action', 'Drama'],
+            poster: 'sdd.png',
+            year: 2018,
+            video: 'The Perfect Find-360P.mp4'
+
+        }, {
+            id: 'm6',
+            title: 'The Betrayed',
+            genres: ['Action', 'Drama'],
+            poster: 'sdd.png',
+            year: 2018,
+            video: 'The Betrayed_360P.mp4'
+
+        }, {
+            id: 'm7',
+            title: 'Small Talk',
+            genres: ['Action', 'Drama'],
+            poster: 'sdd.png',
+            year: 2018,
+            video: 'Small Talk_360P.mp4'
+
+        }, {
+            id: 'm8',
+            title: 'Kambili_ The Whole 30 Yards',
+            genres: ['Action', 'Drama'],
+            poster: 'sdd.png',
+            year: 2018,
+            video: 'Kambili_ The Whole 30 Yards-360P.mp4'
+
+        }, {
+            id: 'm9',
+            title: 'ORULE',
+            genres: ['Action', 'Drama'],
+            poster: 'sdd.png',
+            year: 2018,
+            video: 'ORULE (2020) (NetNaija.com).mp4'
+
+        }, {
+            id: 'm10',
+            title: 'Paddington in Peru',
+            genres: ['Thriller'],
+            poster: 'sdd.png',
+            year: 2023,
+            video: 'Paddington in Peru-360P.mp4'
+        }];
+
+        const providers = [{
+            name: 'Netflix',
+            img: 'img/netflix.jpeg'
+        }, {
+            name: 'Disney+',
+            img: 'img/disney.jpeg'
+        }, {
+            name: 'Prime',
+            img: 'img/prime video.jpeg'
+        }, {
+            name: 'AppleTV',
+            img: 'img/marvel.jpeg'
+        }, {
+            name: 'Hoichoi',
+            img: 'img/paypal.png'
+        }, {
+            name: 'ZEE5',
+            img: 'img/tiktok.png'
+        }];
+
+        // DOM refs
+        const providersRow = document.getElementById('providersRow');
+        const trendingGrid = document.getElementById('trendingGrid');
+        const countLabel = document.getElementById('countLabel');
+        const searchInput = document.getElementById('searchInput');
+        const heroPlay = document.getElementById('heroPlay');
+        const heroTitle = document.getElementById('heroTitle');
+        const heroDesc = document.getElementById('heroDesc');
+        const heroPoster = document.getElementById('heroPoster');
+
+        const playerModal = document.getElementById('playerModal');
+        const playerVideo = document.getElementById('playerVideo');
+        const playerTitle = document.getElementById('playerTitle');
+        const playerInfo = document.getElementById('playerInfo');
+        const closePlayerBtn = document.getElementById('closePlayer');
+        const addWatchlistBtn = document.getElementById('addWatchlistBtn');
+
+        let watchlist = JSON.parse(localStorage.getItem('demo_watchlist') || '[]');
+        let historyList = JSON.parse(localStorage.getItem('demo_history') || '[]');
+
+        // Initialize providers row
+        function renderProviders() {
+            providersRow.innerHTML = '';
+            providers.forEach(p => {
+                const el = document.createElement('div');
+                el.className = 'provider';
+                const img = document.createElement('img');
+                img.src = p.img;
+                img.alt = p.name;
+                el.appendChild(img);
+                providersRow.appendChild(el);
+            });
+        }
+
+        // Render trending grid
+        function renderTrending(list) {
+            trendingGrid.innerHTML = '';
+            list.forEach(movie => {
+                const card = document.createElement('article');
+                card.className = 'card';
+                card.innerHTML = `
+      <img class="poster-img" src="${movie.poster}" alt="${escapeHtml(movie.title)} poster" />
+      <h4>${escapeHtml(movie.title)}</h4>
+      <small>${escapeHtml(movie.genres.join(', '))} • ${movie.year}</small>
+      <div class="card-actions">
+        <button class="icon-btn play-btn" data-id="${movie.id}">▶ Play</button>
+        <button class="icon-btn add-btn" data-id="${movie.id}">⭐</button>
+      </div>
+    `;
+                trendingGrid.appendChild(card);
+            });
+            countLabel.textContent = list.length;
+            // attach play handlers
+            document.querySelectorAll('.play-btn').forEach(b => {
+                b.addEventListener('click', e => {
+                    const id = e.currentTarget.dataset.id;
+                    openPlayerById(id);
+                });
+            });
+            // watchlist add handlers
+            document.querySelectorAll('.add-btn').forEach(b => {
+                b.addEventListener('click', e => {
+                    const id = e.currentTarget.dataset.id;
+                    toggleWatchlist(id);
+                });
+            });
+        }
+
+        // Basic search/filter
+        function filterMovies(q) {
+            q = (q || '').trim().toLowerCase();
+            if (!q) return movies;
+            return movies.filter(m => {
+                return m.title.toLowerCase().includes(q) || m.genres.join(' ').toLowerCase().includes(q) || String(m.year).includes(q);
+            });
+        }
+
+        searchInput.addEventListener('input', e => {
+            const q = e.target.value;
+            const filtered = filterMovies(q);
+            renderTrending(filtered);
+        });
+
+        // Player open/close
+        function openPlayerById(id) {
+            const m = movies.find(x => x.id === id);
+            if (!m) return;
+            openPlayer(m);
+        }
+
+        function openPlayer(movie) {
+            playerVideo.pause();
+            // remove existing sources
+            playerVideo.innerHTML = '';
+            const src = document.createElement('source');
+            src.src = movie.video;
+            src.type = 'video/mp4';
+            playerVideo.appendChild(src);
+            playerVideo.load();
+            playerTitle.textContent = movie.title;
+            playerInfo.textContent = movie.genres.join(', ') + ' • ' + movie.year;
+            playerModal.classList.add('open');
+            playerModal.setAttribute('aria-hidden', 'false');
+            playerVideo.play().catch(() => {});
+            // add to history
+            addToHistory(movie.id);
+            // update add/watchlist button text
+            updateAddButton(movie.id);
+            // store last played details in hero
+            heroTitle.textContent = movie.title;
+            heroDesc.textContent = `${movie.genres.join(', ')} • ${movie.year} — Demo playback`;
+            heroPoster.style.backgroundImage = `url('${movie.poster}')`;
+            // store current playing id on dataset
+            playerModal.dataset.movieId = movie.id;
+        }
+
+        function closePlayer() {
+            playerVideo.pause();
+            playerVideo.currentTime = 0;
+            playerModal.classList.remove('open');
+            playerModal.setAttribute('aria-hidden', 'true');
+            playerModal.dataset.movieId = '';
+        }
+
+        // Watchlist functions using localStorage
+        function toggleWatchlist(id) {
+            const idx = watchlist.indexOf(id);
+            if (idx === -1) {
+                watchlist.push(id);
+            } else {
+                watchlist.splice(idx, 1);
+            }
+            localStorage.setItem('demo_watchlist', JSON.stringify(watchlist));
+            updateAddButton(id);
+            alert(idx === -1 ? 'Added to Watchlist' : 'Removed from Watchlist');
+        }
+
+        function updateAddButton(id) {
+            const added = watchlist.includes(id);
+            addWatchlistBtn.textContent = added ? '⭐ Added' : '⭐ Add';
+        }
+
+        // History list
+        function addToHistory(id) {
+            historyList = historyList.filter(i => i !== id);
+            historyList.unshift(id);
+            if (historyList.length > 50) historyList.length = 50;
+            localStorage.setItem('demo_history', JSON.stringify(historyList));
+        }
+
+        // Utils
+        function escapeHtml(s) {
+            return (s + '').replace(/[&<>"']/g, function(m) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[m];
+            });
+        }
+
+        // Hero play uses current hero movie (if set)
+        heroPlay.addEventListener('click', () => {
+            // try to find movie by heroTitle
+            const title = heroTitle.textContent.trim().toLowerCase();
+            const m = movies.find(x => x.title.toLowerCase().includes(title.split(' ')[0]));
+            // fallback first movie
+            openPlayer(m || movies[0]);
+        });
+
+        // Close player handlers
+        closePlayerBtn.addEventListener('click', closePlayer);
+        playerModal.addEventListener('click', (e) => {
+            if (e.target === playerModal) closePlayer();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && playerModal.classList.contains('open')) closePlayer();
+        });
+
+        // Watch history button
+        document.getElementById('watchHistoryBtn').addEventListener('click', () => {
+            if (!historyList.length) return alert('No watch history yet.');
+            const items = historyList.map(id => movies.find(m => m.id === id)).filter(Boolean).map(m => m.title).join('\\n');
+            alert('Watch History:\\n' + items);
+        });
+
+        // Download button (demo)
+        document.getElementById('downloadBtn').addEventListener('click', () => alert('Demo: app download not implemented.'));
+
+        // Add watchlist button inside player
+        addWatchlistBtn.addEventListener('click', () => {
+            const id = playerModal.dataset.movieId;
+            if (!id) return;
+            toggleWatchlist(id);
+        });
+
+        // initial render
+        renderProviders();
+        renderTrending(movies);
+        countLabel.textContent = movies.length;
+        updateAddButton('');
+
+        // Describe content to user (non-blocking)
+        console.info('Demo movie store loaded — sample videos from public-domain demo videos. This is a UI demo.');
+
+        // Accessibility: ensure focus trap on modal could be added — simple demo only.
+    </script>
+</body>
+
+</html>
+
+</html>
